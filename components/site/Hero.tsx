@@ -15,11 +15,24 @@ export default function Hero() {
 
   return (
     <section id="topo" className="relative overflow-hidden bg-royal text-white">
+      {/* Foto de fundo (palestra/auditório) fundida ao azul — atmosférica.
+          Imagem livre do Pexels (licença gratuita). */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/hero-bg.jpg"
+        alt=""
+        aria-hidden
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-25 mix-blend-luminosity"
+      />
+      {/* Gradiente pra garantir contraste do texto à esquerda */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-royal via-royal/90 to-royal/50"
+      />
       {/* detalhe geométrico chapado — círculo da marca */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -right-28 -top-32 h-[440px] w-[440px] rounded-full"
-        style={{ background: "#11119e" }}
+        className="pointer-events-none absolute -right-28 -top-32 h-[440px] w-[440px] rounded-full bg-blue/25"
       />
 
       <Container className="relative z-10 pt-16 pb-12 md:pt-24">

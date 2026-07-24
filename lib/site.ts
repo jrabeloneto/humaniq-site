@@ -234,6 +234,7 @@ export const equipe = [
   { nome: "Jackelline", cargo: "Estagiária de RH", foto: "/equipe/jackelline.jpg" },
   { nome: "Yasmin", cargo: "Estagiária de RH", foto: "/equipe/yasmin.jpg" },
   { nome: "João Victor", cargo: "Trainee", foto: "/equipe/joaovictor.jpg" },
+  { nome: "Vittoria", cargo: "Marketing", foto: "/equipe/vittoria.jpg" },
 ] as const;
 
 // Logos de clientes extraídos do portfólio (página CLIENTES).
