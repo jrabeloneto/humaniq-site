@@ -22,12 +22,12 @@ export default function Hero() {
         src="/hero-bg.jpg"
         alt=""
         aria-hidden
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-25 mix-blend-luminosity"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.45] mix-blend-luminosity"
       />
       {/* Gradiente pra garantir contraste do texto à esquerda */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-royal via-royal/90 to-royal/50"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-royal via-royal/80 to-royal/25"
       />
       {/* detalhe geométrico chapado — círculo da marca */}
       <div
