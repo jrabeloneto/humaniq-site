@@ -22,7 +22,7 @@ export default function Hero() {
         src="/hero-bg.jpg"
         alt=""
         aria-hidden
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.60] mix-blend-luminosity"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.85] mix-blend-luminosity"
       />
       {/* Gradiente pra garantir contraste do texto à esquerda */}
       <div
