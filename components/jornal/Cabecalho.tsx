@@ -1,21 +1,11 @@
-import { nav, site } from "@/lib/site";
+import { site } from "@/lib/site";
+import Navegacao from "./Navegacao";
 
-/** Barra superior + nome do jornal + faixa entre fios. */
+/** Navegação + nome do jornal + faixa entre fios (só na home). */
 export default function Cabecalho() {
   return (
     <>
-      <div className="entrada flex flex-wrap justify-between gap-x-4 gap-y-2 border-b border-tinta py-3.5 text-[13px]">
-        <span>
-          {site.local} · {site.dominio}
-        </span>
-        <nav aria-label="Seções" className="flex flex-wrap gap-x-[22px] gap-y-1">
-          {nav.map((item) => (
-            <a key={item.href} href={item.href} className="text-tinta hover:text-azul">
-              {item.label}
-            </a>
-          ))}
-        </nav>
-      </div>
+      <Navegacao atual="/" />
 
       <header className="pt-5 text-center">
         <h1 className="entrada entrada-1 m-0 text-[clamp(72px,15.5vw,232px)] font-black leading-[0.82] tracking-[-0.06em] text-azul">

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import PaginaInterna from "@/components/jornal/PaginaInterna";
-import { fotos } from "@/lib/site";
+import { banners, fotos } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Fotos",
@@ -13,9 +13,12 @@ export const metadata: Metadata = {
 export default function FotosPage() {
   return (
     <PaginaInterna
-      rotulo="Humaniq · Galeria"
-      titulo="Fotos"
-      faixa={["Imprensa, eventos, palestras e o dia a dia", `${fotos.length} fotos`]}
+      atual="/fotos"
+      trilha={[{ label: "Fotos" }]}
+      tituloLeve="Galeria de"
+      tituloForte="fotos"
+      intro={<p className="m-0">Imprensa, eventos, palestras e o dia a dia. {fotos.length} fotos.</p>}
+      banner={banners.fotos}
     >
       <div className="mt-8 columns-1 gap-6 sm:columns-2 lg:columns-3">
         {fotos.map((f) => (

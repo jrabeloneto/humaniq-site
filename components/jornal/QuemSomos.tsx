@@ -7,8 +7,8 @@ export default function QuemSomos() {
   const resto = quemSomos.abertura.slice(1);
 
   return (
-    <Secao id="sobre">
-      <CabecalhoSecao titulo="Quem somos" rotulo={quemSomos.rotulo} />
+    <Secao id="quem-somos">
+      <CabecalhoSecao titulo="Quem somos" />
 
       <div className="mt-6 grid grid-cols-1 gap-10 lg:grid-cols-2">
         <p className="m-0 text-[clamp(21px,2.2vw,26px)] font-medium leading-[1.35] tracking-[-0.015em]">

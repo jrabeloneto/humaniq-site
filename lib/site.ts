@@ -36,13 +36,53 @@ export const contato = {
   ],
 } as const;
 
-export const nav = [
-  { label: "Quem somos", href: "#sobre" },
-  { label: "Frentes", href: "#frentes" },
-  { label: "Expediente", href: "#time" },
-  { label: "Carreiras", href: "#carreiras" },
-  { label: "Contato", href: "#contato" },
-] as const;
+/*
+  Navegação em páginas (estrutura inspirada na DD&L Associados): cada assunto
+  tem a sua página, e a home só resume e aponta para elas.
+*/
+export type ItemNav = {
+  label: string;
+  href: string;
+  filhos?: { label: string; href: string }[];
+};
+
+export const nav: ItemNav[] = [
+  { label: "Início", href: "/" },
+  {
+    label: "Sobre nós",
+    href: "/sobre",
+    filhos: [
+      { label: "Quem somos", href: "/sobre#quem-somos" },
+      { label: "Missão, visão e valores", href: "/sobre#missao" },
+      { label: "Por que a Humaniq", href: "/sobre#diferenciais" },
+      { label: "Na imprensa", href: "/sobre#imprensa" },
+    ],
+  },
+  {
+    label: "Equipe",
+    href: "/equipe",
+    filhos: [
+      { label: "Liderança", href: "/equipe#lideranca" },
+      { label: "Expediente", href: "/equipe#expediente" },
+    ],
+  },
+  { label: "Frentes de atuação", href: "/frentes" },
+  { label: "Fotos", href: "/fotos" },
+  { label: "Carreiras", href: "/#carreiras" },
+  { label: "Contato", href: "/contato" },
+];
+
+/** Faixa de foto no topo de cada página interna. */
+export const banners = {
+  sobre: { src: "/quem-somos-escritorio.jpg", posicao: "center 40%" },
+  equipe: { src: "/foto-cuidar.jpg", posicao: "center 35%" },
+  frentes: { src: "/hero-bg.jpg", posicao: "center 30%" },
+  contato: { src: "/hero-marcela.jpg", posicao: "center 30%" },
+  fotos: { src: "/midia/m09.jpg", posicao: "center" },
+} as const;
+
+export const frentesIntro =
+  "São nove frentes que cobrem toda a jornada do colaborador, da contratação ao cuidado com a saúde mental. Abaixo, um resumo de cada uma; o detalhe completo fica na página da frente.";
 
 export const hero = {
   rotulo: "Manchete",
@@ -140,6 +180,7 @@ export const diferenciais = [
 
 export type Frente = {
   n: string;
+  slug: string;
   nome: string;
   intro: string;
   blocos: { titulo: string; itens: string[] }[];
@@ -151,6 +192,7 @@ export type Frente = {
 export const frentes: Frente[] = [
   {
     n: "01",
+    slug: "nr-1-riscos-psicossociais",
     nome: "Implantação da NR-1 e Gestão de Riscos Psicossociais",
     intro: "Oferecemos suporte técnico e estratégico às empresas na adequação à NR-1, com foco na identificação, avaliação, prevenção e gerenciamento dos fatores de riscos psicossociais relacionados ao trabalho.",
     blocos: [
@@ -177,6 +219,7 @@ export const frentes: Frente[] = [
   },
   {
     n: "02",
+    slug: "recrutamento-e-selecao",
     nome: "Recrutamento e Seleção",
     intro: "",
     blocos: [
@@ -204,6 +247,7 @@ export const frentes: Frente[] = [
   },
   {
     n: "03",
+    slug: "mao-de-obra-terceirizada",
     nome: "Mão de Obra Terceirizada",
     intro: "A Humaniq oferece soluções personalizadas em terceirização de mão de obra, disponibilizando profissionais qualificados para qualquer cargo, nível hierárquico ou segmento empresarial, com atuação em destaque nos serviços de limpeza, conservação e facilities, além de funções operacionais, administrativas, técnicas, especializadas e de gestão.",
     blocos: [
@@ -256,6 +300,7 @@ export const frentes: Frente[] = [
   },
   {
     n: "04",
+    slug: "mao-de-obra-temporaria",
     nome: "Mão de Obra Temporária",
     intro: "Profissionais temporários para picos de demanda, projetos e coberturas, com a mesma seleção criteriosa da Humaniq e em conformidade com a lei.",
     blocos: [
@@ -277,6 +322,7 @@ export const frentes: Frente[] = [
   },
   {
     n: "05",
+    slug: "desenvolvimento-de-pessoas-e-liderancas",
     nome: "Desenvolvimento de Pessoas e Lideranças",
     intro: "Desenvolvemos soluções personalizadas para potencializar competências, fortalecer lideranças e promover equipes de alta performance, alinhadas à cultura e aos objetivos estratégicos de cada organização.",
     blocos: [
@@ -304,6 +350,7 @@ export const frentes: Frente[] = [
   },
   {
     n: "06",
+    slug: "consultoria-de-rh-e-processos",
     nome: "Consultoria de RH e Processos Administrativos",
     intro: "Oferecemos soluções estratégicas e personalizadas para estruturar, organizar e otimizar a gestão de Recursos Humanos e os processos administrativos, promovendo eficiência operacional e melhores resultados organizacionais.",
     blocos: [
@@ -331,6 +378,7 @@ export const frentes: Frente[] = [
   },
   {
     n: "07",
+    slug: "mediacao-de-conflitos-e-clima",
     nome: "Mediação de Conflitos e Clima Organizacional",
     intro: "Promovemos relações de trabalho mais saudáveis, fortalecendo a comunicação, a confiança e a colaboração, contribuindo para um ambiente organizacional harmonioso, produtivo e psicologicamente seguro.",
     blocos: [
@@ -360,6 +408,7 @@ export const frentes: Frente[] = [
   },
   {
     n: "08",
+    slug: "palestras-e-workshops",
     nome: "Palestras, Workshops e Ações In Company",
     intro: "Desenvolvemos experiências de aprendizagem personalizadas, promovendo conscientização, desenvolvimento humano e transformação organizacional.",
     blocos: [
@@ -387,6 +436,7 @@ export const frentes: Frente[] = [
   },
   {
     n: "09",
+    slug: "apoio-psicologico",
     nome: "Apoio Psicológico ao Colaborador",
     intro: "Atendimento psicológico individual, pontual e personalizado, conforme a necessidade da empresa.",
     blocos: [
@@ -407,6 +457,11 @@ export const frentes: Frente[] = [
     fecho: "",
   },
 ];
+
+/** Resumo curto da frente para a lista: o primeiro texto corrido que ela tiver. */
+export function resumoFrente(f: Frente) {
+  return f.intro || f.diferencial || f.fecho || f.metodologia;
+}
 
 export const lideranca = [
   {

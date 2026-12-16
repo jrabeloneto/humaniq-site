@@ -4,7 +4,7 @@ import { CabecalhoSecao, Secao } from "./ui";
 
 export default function Expediente() {
   return (
-    <Secao id="time">
+    <Secao id="expediente">
       <CabecalhoSecao titulo="Expediente" tamanho="medio" />
       <p className="mb-0 mt-2 text-base">{expedienteIntro}</p>
 

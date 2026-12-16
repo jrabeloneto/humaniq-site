@@ -3,7 +3,7 @@ import { CabecalhoSecao, Secao } from "./ui";
 
 export default function Diferenciais() {
   return (
-    <Secao>
+    <Secao id="diferenciais">
       <CabecalhoSecao titulo="Por que escolher a Humaniq?" rotulo="Nossos diferenciais" />
       <p className="mb-0 mt-3.5 max-w-[60ch] text-xl leading-[1.45]">{diferenciaisIntro}</p>
 

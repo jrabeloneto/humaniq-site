@@ -5,7 +5,7 @@ import { CabecalhoSecao, Secao } from "./ui";
 
 export default function Imprensa() {
   return (
-    <Secao>
+    <Secao id="imprensa">
       <CabecalhoSecao
         titulo="Na imprensa"
         tamanho="medio"

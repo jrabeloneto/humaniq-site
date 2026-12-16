@@ -13,9 +13,11 @@ export const metadata: Metadata = {
 export default function PrivacidadePage() {
   return (
     <PaginaInterna
-      rotulo="Humaniq · Institucional"
-      titulo="Política de Privacidade"
-      faixa={["Tratamento de dados pessoais conforme a LGPD", "Rascunho"]}
+      atual="/privacidade"
+      trilha={[{ label: "Política de Privacidade" }]}
+      tituloLeve="Política de"
+      tituloForte="Privacidade"
+      intro={<p className="m-0">Como a Humaniq trata os dados pessoais recebidos por este site.</p>}
     >
       <TextoLegal secoes={privacidade} />
     </PaginaInterna>

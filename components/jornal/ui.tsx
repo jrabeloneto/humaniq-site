@@ -78,3 +78,7 @@ export function Secao({
 
 export const botaoAzul =
   "inline-flex min-h-[52px] items-center bg-azul px-6 text-base font-bold text-papel no-underline hover:bg-tinta hover:text-papel";
+
+/** Botão de contorno para as chamadas "conheça", "ver mais". */
+export const botaoContorno =
+  "inline-flex min-h-[48px] items-center border border-tinta px-5 text-[15px] font-bold text-tinta no-underline hover:bg-tinta hover:text-papel";

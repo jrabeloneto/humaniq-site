@@ -12,9 +12,11 @@ export const metadata: Metadata = {
 export default function TermosPage() {
   return (
     <PaginaInterna
-      rotulo="Humaniq · Institucional"
-      titulo="Termos de Uso"
-      faixa={["Condições de uso do site humaniq.net.br", "Rascunho"]}
+      atual="/termos"
+      trilha={[{ label: "Termos de Uso" }]}
+      tituloLeve="Termos de"
+      tituloForte="Uso"
+      intro={<p className="m-0">Condições de uso do site humaniq.net.br.</p>}
     >
       <TextoLegal secoes={termos} />
     </PaginaInterna>

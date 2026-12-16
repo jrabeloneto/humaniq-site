@@ -35,8 +35,8 @@ export default function MissaoVisaoValores() {
     "mt-7 mb-0 text-[clamp(26px,2.8vw,34px)] font-bold leading-[1.2] tracking-[-0.025em]";
 
   return (
-    <Secao>
-      <CabecalhoSecao titulo="Missão, visão e valores" rotulo={mvv.rotulo} />
+    <Secao id="missao">
+      <CabecalhoSecao titulo="Missão, visão e valores" />
 
       <div className="mt-6 grid grid-cols-1 items-start gap-10 lg:grid-cols-2">
         <div>

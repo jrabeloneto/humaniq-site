@@ -4,8 +4,8 @@ import { CabecalhoSecao, Secao } from "./ui";
 
 export default function Perfis() {
   return (
-    <Secao>
-      <CabecalhoSecao titulo="Perfis" rotulo="Seção 4 · Liderança" />
+    <Secao id="lideranca">
+      <CabecalhoSecao titulo="Liderança" />
 
       <div className="mt-6 grid grid-cols-1 xl:grid-cols-2">
         {lideranca.map((p, i) => (
