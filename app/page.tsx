@@ -1,35 +1,32 @@
-import Navbar from "@/components/site/Navbar";
-import Hero from "@/components/site/Hero";
-import Manifesto from "@/components/site/Manifesto";
-import Servicos from "@/components/site/Servicos";
-import Diferenciais from "@/components/site/Diferenciais";
-import Lideranca from "@/components/site/Lideranca";
-import Equipe from "@/components/site/Equipe";
-import Carreiras from "@/components/site/Carreiras";
-import Midia from "@/components/site/Midia";
-import Clientes from "@/components/site/Clientes";
-import FaixaFoto from "@/components/site/FaixaFoto";
-import Contato from "@/components/site/Contato";
-import Footer from "@/components/site/Footer";
+import Cabecalho from "@/components/jornal/Cabecalho";
+import CarreirasClientes from "@/components/jornal/CarreirasClientes";
+import Diferenciais from "@/components/jornal/Diferenciais";
+import Expediente from "@/components/jornal/Expediente";
+import Frentes from "@/components/jornal/Frentes";
+import Imprensa from "@/components/jornal/Imprensa";
+import Manchete from "@/components/jornal/Manchete";
+import MissaoVisaoValores from "@/components/jornal/MissaoVisaoValores";
+import Perfis from "@/components/jornal/Perfis";
+import QuemSomos from "@/components/jornal/QuemSomos";
+import Rodape from "@/components/jornal/Rodape";
+import { Container } from "@/components/jornal/ui";
 
 export default function Home() {
   return (
-    <>
-      <Navbar />
+    <Container>
+      <Cabecalho />
       <main>
-        <Hero />
-        <Manifesto />
-        <Servicos />
+        <Manchete />
+        <QuemSomos />
+        <MissaoVisaoValores />
         <Diferenciais />
-        <Lideranca />
-        <Equipe />
-        <Carreiras />
-        <Midia />
-        <Clientes />
-        <FaixaFoto />
-        <Contato />
+        <Frentes />
+        <Perfis />
+        <Imprensa />
+        <Expediente />
+        <CarreirasClientes />
       </main>
-      <Footer />
-    </>
+      <Rodape />
+    </Container>
   );
 }

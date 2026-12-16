@@ -1,0 +1,82 @@
+import type { ReactNode } from "react";
+
+/** Coluna do jornal: 1320px, 56px de margem (24px no celular). */
+export function Container({
+  children,
+  className = "",
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <div className={`mx-auto w-full max-w-[1320px] px-6 md:px-14 ${className}`}>
+      {children}
+    </div>
+  );
+}
+
+/** Rótulo em caixa alta, 13px, espaçado. */
+export function Rotulo({
+  children,
+  className = "",
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <p
+      className={`m-0 text-[13px] font-bold uppercase tracking-[0.08em] ${className}`}
+    >
+      {children}
+    </p>
+  );
+}
+
+/** Abertura de seção: fio de 3px, título e rótulo à direita. */
+export function CabecalhoSecao({
+  titulo,
+  rotulo,
+  tamanho = "grande",
+}: {
+  titulo: string;
+  rotulo?: ReactNode;
+  tamanho?: "grande" | "medio";
+}) {
+  const fonte =
+    tamanho === "grande"
+      ? "text-[clamp(36px,5.2vw,56px)] tracking-[-0.04em]"
+      : "text-[clamp(30px,3.6vw,40px)] tracking-[-0.03em]";
+  return (
+    <div className="flex flex-wrap items-baseline justify-between gap-4">
+      <h2 className={`m-0 font-extrabold leading-[1.02] ${fonte}`}>{titulo}</h2>
+      {rotulo ? (
+        <span className="text-[13px] font-bold uppercase tracking-[0.08em]">
+          {rotulo}
+        </span>
+      ) : null}
+    </div>
+  );
+}
+
+/** Seção com o fio grosso de abertura. */
+export function Secao({
+  id,
+  children,
+  className = "",
+}: {
+  id?: string;
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <section
+      id={id}
+      className={`mt-[72px] scroll-mt-6 border-t-[3px] border-tinta pt-5 ${className}`}
+    >
+      {children}
+    </section>
+  );
+}
+
+export const botaoAzul =
+  "inline-flex min-h-[52px] items-center bg-azul px-6 text-base font-bold text-papel no-underline hover:text-papel";
