@@ -54,7 +54,7 @@ export default function Frentes() {
               aria-controls="frente-detalhe"
               onClick={() => escolher(i)}
               className={`flex min-h-[76px] w-full scroll-mt-6 items-baseline gap-3.5 px-[18px] py-4 text-left focus-visible:relative focus-visible:z-10 ${
-                on ? "bg-azul text-papel" : "bg-papel text-tinta"
+                on ? "bg-azul text-papel" : "bg-papel text-tinta hover:bg-[#e3dfd3]"
               }`}
             >
               <span className={`text-[15px] font-black ${on ? "" : "text-azul"}`}>{f.n}</span>
@@ -65,9 +65,10 @@ export default function Frentes() {
       </div>
 
       <article
+        key={sel.n}
         id="frente-detalhe"
         aria-live="polite"
-        className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-2"
+        className="surgir mt-8 grid grid-cols-1 gap-10 lg:grid-cols-2"
       >
         <div>
           <Rotulo className="text-azul">Frente {sel.n}</Rotulo>

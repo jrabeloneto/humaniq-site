@@ -4,7 +4,7 @@ import { botaoAzul, Rotulo } from "./ui";
 
 export default function Manchete() {
   return (
-    <section className="mt-8 grid grid-cols-1 lg:grid-cols-3">
+    <section className="entrada entrada-3 mt-8 grid grid-cols-1 lg:grid-cols-3">
       <figure className="m-0 lg:col-span-2 lg:border-r lg:border-tinta lg:pr-8">
         <div className="relative aspect-[3/2] w-full">
           <Image

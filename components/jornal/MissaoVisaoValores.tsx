@@ -62,7 +62,7 @@ export default function MissaoVisaoValores() {
                   tabIndex={sel ? 0 : -1}
                   onClick={() => setAtiva(a.id)}
                   className={`-ml-0.5 inline-flex min-h-12 items-center border-2 border-tinta px-[22px] text-base font-bold first:ml-0 ${
-                    sel ? "bg-tinta text-papel" : "bg-transparent text-tinta"
+                    sel ? "bg-tinta text-papel" : "bg-transparent text-tinta hover:bg-[#e3dfd3]"
                   }`}
                 >
                   {a.label}
@@ -79,6 +79,7 @@ export default function MissaoVisaoValores() {
               aria-labelledby={`aba-${a.id}`}
               hidden={a.id !== ativa}
               tabIndex={0}
+              className="surgir"
             >
               {a.id === "missao" ? <p className={frase}>{missao}</p> : null}
               {a.id === "visao" ? <p className={frase}>{visao}</p> : null}

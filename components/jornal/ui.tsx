@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Revelar from "./Revelar";
 
 /** Coluna do jornal: 1320px, 56px de margem (24px no celular). */
 export function Container({
@@ -58,7 +59,7 @@ export function CabecalhoSecao({
   );
 }
 
-/** Seção com o fio grosso de abertura. */
+/** Seção com o fio grosso de abertura (que se desenha ao entrar na tela). */
 export function Secao({
   id,
   children,
@@ -69,14 +70,11 @@ export function Secao({
   className?: string;
 }) {
   return (
-    <section
-      id={id}
-      className={`mt-[72px] scroll-mt-6 border-t-[3px] border-tinta pt-5 ${className}`}
-    >
+    <Revelar id={id} className={`mt-[72px] scroll-mt-6 pt-5 ${className}`}>
       {children}
-    </section>
+    </Revelar>
   );
 }
 
 export const botaoAzul =
-  "inline-flex min-h-[52px] items-center bg-azul px-6 text-base font-bold text-papel no-underline hover:text-papel";
+  "inline-flex min-h-[52px] items-center bg-azul px-6 text-base font-bold text-papel no-underline hover:bg-tinta hover:text-papel";

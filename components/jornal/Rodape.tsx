@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { contato, site } from "@/lib/site";
+import Revelar from "./Revelar";
 
 /** Linha final: copyright, Instagram e links legais. Usada em todas as páginas. */
 export function LinhaFinal({ className = "" }: { className?: string }) {
@@ -24,10 +25,7 @@ export function LinhaFinal({ className = "" }: { className?: string }) {
 
 export default function Rodape() {
   return (
-    <footer
-      id="contato"
-      className="mt-[72px] scroll-mt-6 border-t-[3px] border-tinta pb-10 pt-6"
-    >
+    <Revelar as="footer" id="contato" className="mt-[72px] scroll-mt-6 pb-10 pt-6">
       <div className="grid grid-cols-1 gap-6 text-[15px] leading-[1.6] sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <Image
@@ -65,6 +63,6 @@ export default function Rodape() {
         </div>
       </div>
       <LinhaFinal className="mt-7 border-t border-tinta pt-3" />
-    </footer>
+    </Revelar>
   );
 }
