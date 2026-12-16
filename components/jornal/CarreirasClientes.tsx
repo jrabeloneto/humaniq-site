@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import Image from "next/image";
 import { carreiras, clientes, clientesRotulo, contato } from "@/lib/site";
 import Revelar from "./Revelar";
@@ -68,18 +67,12 @@ export default function CarreirasClientes() {
         <div className="mt-3 grid grid-cols-2 border-l border-t border-l-fio border-t-tinta min-[480px]:grid-cols-3 sm:grid-cols-4">
           {clientes.map((c) => {
             const tam = caixa(c.proporcao);
-            const estiloFundo = c.fundo
-              ? ({ "--fundo": c.fundo } as CSSProperties)
-              : undefined;
             return (
               <button
                 key={c.slug}
                 type="button"
                 aria-label={c.nome}
-                style={estiloFundo}
-                className={`group relative flex h-24 items-center justify-center overflow-hidden border-b border-r border-fio bg-transparent focus-visible:z-10 ${
-                  c.fundo ? "hover:bg-(--fundo) focus:bg-(--fundo) active:bg-(--fundo)" : ""
-                }`}
+                className="group relative flex h-24 items-center justify-center border-b border-r border-fio bg-transparent focus-visible:z-10"
               >
                 {/* Versão em preto */}
                 <span
@@ -95,37 +88,19 @@ export default function CarreirasClientes() {
                   />
                 </span>
 
-                {/* Versão colorida */}
-                {c.fundo ? (
-                  <span
-                    className={`logo-camada absolute ${
-                      c.cobrir
-                        ? "inset-0"
-                        : "inset-y-0 left-1/2 aspect-square -translate-x-1/2"
-                    } ${aparece}`}
-                  >
-                    <Image
-                      src={`/clientes/cor/${c.slug}.png`}
-                      alt=""
-                      fill
-                      sizes="200px"
-                      className={c.cobrir ? "object-cover" : "object-contain"}
-                    />
-                  </span>
-                ) : (
-                  <span
-                    className={`logo-camada absolute left-1/2 top-1/2 block max-w-[82%] -translate-x-1/2 -translate-y-1/2 ${aparece}`}
-                    style={tam}
-                  >
-                    <Image
-                      src={`/clientes/cor/${c.slug}.png`}
-                      alt=""
-                      fill
-                      sizes="140px"
-                      className="object-contain"
-                    />
-                  </span>
-                )}
+                {/* Versão colorida, sem fundo, no mesmo lugar */}
+                <span
+                  className={`logo-camada absolute left-1/2 top-1/2 block max-w-[82%] -translate-x-1/2 -translate-y-1/2 ${aparece}`}
+                  style={tam}
+                >
+                  <Image
+                    src={`/clientes/cor/${c.slug}.png`}
+                    alt=""
+                    fill
+                    sizes="140px"
+                    className="object-contain"
+                  />
+                </span>
               </button>
             );
           })}
