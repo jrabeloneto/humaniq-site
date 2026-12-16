@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Humaniq · Galeria de fotos</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,600;0,700;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#00008E}a:hover{color:#15151A}
+</style>
+</helmet>
+<div style="font-family:'Schibsted Grotesk',sans-serif;background:#EFECE4;color:#15151A;width:100%">
+<div style="max-width:1320px;margin:0 auto;padding:0 56px 56px">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:14px 0;font-size:14px;border-bottom:1px solid #15151A">
+    <a href="Main.dc.html" style="color:#15151A;font-weight:700">Voltar ao início</a>
+    <span>Manaus, Amazonas · humaniq.net.br</span>
+  </div>
+  <header style="padding:28px 0 0">
+    <p style="margin:0;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#00008E">Humaniq · Galeria</p>
+    <h1 style="margin:8px 0 0;font-size:clamp(64px,9vw,136px);line-height:0.85;letter-spacing:-0.055em;font-weight:900">Fotos</h1>
+    <div style="margin-top:18px;border-top:3px solid #15151A;border-bottom:1px solid #15151A;padding:10px 0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em">
+      <span>Imprensa, eventos, palestras e o dia a dia</span><span>21 fotos</span>
+    </div>
+  </header>
+  <div style="columns:3 320px;column-gap:24px;margin-top:32px">
+    <sc-for list="{{fotos}}" as="f" hint-placeholder-count="21">
+      <figure style="margin:0 0 24px;break-inside:avoid">
+        <img src="{{f.src}}" alt="{{f.alt}}" style="display:block;width:100%;height:auto">
+        <figcaption style="margin-top:8px;padding-bottom:10px;border-bottom:1px solid #B9B4A6;font-size:14px;font-style:italic">{{f.alt}}</figcaption>
+      </figure>
+    </sc-for>
+  </div>
+  <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:24px;padding-top:12px;border-top:3px solid #15151A;font-size:13px">
+    <span>© 2026 Humaniq Consultoria de RH · <a href="https://www.instagram.com/humaniqq/">@humaniqq</a></span>
+    <span><a href="#termos">Termos de Uso</a> · <a href="#privacidade">Política de Privacidade</a></span>
+  </div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4050}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { fotos: [{"src": "/hero-marcela.jpg", "alt": "Marcela Viana no estúdio da Humaniq"}, {"src": "/quem-somos-escritorio.jpg", "alt": "O time no escritório"}, {"src": "/midia/m03.jpg", "alt": "Entrevista no programa Panorama"}, {"src": "/midia/m10.jpg", "alt": "Entrevista na JP News"}, {"src": "/midia/m08.jpg", "alt": "Capa da revista Painel Magnífico"}, {"src": "/foto-cuidar.jpg", "alt": "Evento com a equipe"}, {"src": "/midia/m16.jpg", "alt": "Participação na Band News"}, {"src": "/midia/m12.jpg", "alt": "Podcast sobre saúde e bem-estar"}, {"src": "/midia/m04.jpg", "alt": "Matéria na revista +Dinheiro"}, {"src": "/midia/m13.jpg", "alt": "Estúdio de rádio"}, {"src": "/midia/m09.jpg", "alt": "Entrevista de televisão"}, {"src": "/midia/m05.jpg", "alt": "Premiação"}, {"src": "/midia/m15.jpg", "alt": "Palestra"}, {"src": "/hero-bg.jpg", "alt": "Workshop com colaboradores"}, {"src": "/midia/m02.jpg", "alt": "Marcela Viana em evento"}, {"src": "/midia/m17.jpg", "alt": "Palestra sobre gestão de pessoas"}, {"src": "/midia/m06.jpg", "alt": "Estúdio de TV"}, {"src": "/midia/m11.jpg", "alt": "Evento"}, {"src": "/midia/m14.jpg", "alt": "Entrevista"}, {"src": "/midia/m07.jpg", "alt": "Evento corporativo"}, {"src": "/midia/m01.jpg", "alt": "Rádio Rios FM"}] };
+  }
+}
+</script>
+</body>
+</html>
