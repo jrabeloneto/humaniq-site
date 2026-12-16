@@ -97,8 +97,8 @@ export const mvv = {
   rotulo: "Seção 2",
   foto: {
     src: "/foto-cuidar.jpg",
-    alt: "Time da Humaniq em evento",
-    legenda: "A equipe da Humaniq em evento.",
+    alt: "A CEO da Humaniq em evento de RH no Novotel",
+    legenda: "Participação da CEO da Humaniq em eventos do setor.",
   },
 } as const;
 
