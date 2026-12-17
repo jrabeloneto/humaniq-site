@@ -104,24 +104,24 @@ export function ChamadaEquipe() {
           </Link>
         }
       />
-      <div className="mt-6 grid grid-cols-1 gap-8 sm:grid-cols-2">
+      <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-2">
         {lideranca.map((p) => (
           <Link
             key={p.nome}
             href="/equipe#lideranca"
-            className="grid grid-cols-[120px_minmax(0,1fr)] items-center gap-5 text-tinta no-underline hover:text-azul"
+            className="grid grid-cols-[140px_minmax(0,1fr)] items-end gap-5 text-tinta sm:grid-cols-[200px_minmax(0,1fr)] lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-7 no-underline hover:text-azul"
           >
             <div className="relative aspect-[4/5] w-full">
               <Image
                 src={p.foto}
                 alt={p.nome}
                 fill
-                sizes="120px"
+                sizes="(min-width: 1024px) 260px, (min-width: 640px) 200px, 140px"
                 className={`object-cover ${p.fotoPosicao === "top" ? "object-top" : "object-center"}`}
               />
             </div>
             <div>
-              <span className="block text-[26px] font-extrabold leading-tight tracking-[-0.02em]">
+              <span className="block text-[clamp(24px,2.4vw,32px)] font-extrabold leading-tight tracking-[-0.02em]">
                 {p.nome}
               </span>
               <span className="mt-1 block text-sm font-bold text-azul">{p.cargo}</span>
